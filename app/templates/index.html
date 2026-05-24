@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix NCF Recommender</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Netflix<span>NCF</span></div>
+    <form method="post" class="search-form">
+      <input type="hidden" name="action" value="search">
+      <input type="search" name="query" value="{{ query }}" placeholder="Search a movie title">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Neural Collaborative Filtering</p>
+        <h1>Movie recommendations learned from user-item interactions.</h1>
+        <p>Train embeddings for users and movies, score unseen titles, and recommend what a viewer is likely to enjoy next.</p>
+      </div>
+      <form method="post" class="user-panel">
+        <input type="hidden" name="action" value="recommend_user">
+        <label for="user_id">MovieLens User ID</label>
+        <div class="inline-controls">
+          <input id="user_id" type="number" name="user_id" value="{{ user_id }}" min="1">
+          <button type="submit">Recommend</button>
+        </div>
+      </form>
+    </section>
+
+    {% if error %}
+      <section class="notice">
+        <strong>Project setup needed:</strong> {{ error }}
+      </section>
+    {% endif %}
+
+    {% if search_results %}
+      <section>
+        <div class="section-heading">
+          <h2>Search Results</h2>
+        </div>
+        <div class="movie-grid">
+          {% for movie in search_results %}
+            <article class="movie-card">
+              <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+              <div class="movie-card-body">
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.genres }}</p>
+                <form method="post">
+                  <input type="hidden" name="action" value="recommend_movie">
+                  <input type="hidden" name="movie_id" value="{{ movie.movieId }}">
+                  <button type="submit">Similar</button>
+                </form>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if selected_movie %}
+      <section class="selected-title">
+        <p>Similar to</p>
+        <h2>{{ selected_movie.title }}</h2>
+      </section>
+    {% endif %}
+
+    {% if recommendations %}
+      <section>
+        <div class="section-heading">
+          <h2>Top Recommendations</h2>
+        </div>
+        <div class="movie-grid">
+          {% for movie in recommendations %}
+            <article class="movie-card">
+              <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+              <div class="movie-card-body">
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.genres }}</p>
+                {% if movie.predicted_rating %}
+                  <span class="score">Predicted {{ "%.2f"|format(movie.predicted_rating) }}</span>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section>
+      <div class="section-heading">
+        <h2>Popular High-Rated Movies</h2>
+      </div>
+      <div class="movie-grid">
+        {% for movie in top_movies %}
+          <article class="movie-card">
+            <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+            <div class="movie-card-body">
+              <h3>{{ movie.title }}</h3>
+              <p>{{ movie.genres }}</p>
+              <span class="score">{{ "%.2f"|format(movie.avg_rating) }} avg · {{ movie.rating_count }} ratings</span>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

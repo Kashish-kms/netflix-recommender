@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+data/raw/ml-latest-small.zip
+data/raw/ml-latest-small/
+data/processed/*.csv
+data/processed/*.json
+
+models/*.keras
+models/*.h5
+models/*.json

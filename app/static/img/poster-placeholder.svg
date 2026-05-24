@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450" role="img" aria-label="Movie poster placeholder">
+  <rect width="300" height="450" fill="#141414"/>
+  <rect x="24" y="24" width="252" height="402" rx="8" fill="#20202a" stroke="#3f3f46"/>
+  <text x="150" y="210" fill="#e50914" font-family="Arial, sans-serif" font-size="34" font-weight="700" text-anchor="middle">Netflix</text>
+  <text x="150" y="252" fill="#f8fafc" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">NCF</text>
+</svg>
