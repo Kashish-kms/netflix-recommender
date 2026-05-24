@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Netflix Recommendation System using Neural Collaborative Filtering
 
 This project builds a Netflix-style recommendation engine with Neural Collaborative Filtering (NCF). It uses the MovieLens dataset to learn patterns from user and movie interactions, then serves recommendations through a Flask web app.
@@ -376,3 +377,6 @@ Each major file is written to be readable:
 ## Important Learning Note
 
 This project predicts ratings, then uses those predictions for ranking. Real streaming platforms often optimize for more complex outcomes such as play probability, watch duration, retention, and satisfaction. Rating prediction is still an excellent way to learn the foundations of recommender systems.
+=======
+# netflix-recommender
+>>>>>>> fcd78f718a18435bee1f2f4f80cb8456799074ae
